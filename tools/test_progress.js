@@ -70,6 +70,15 @@ eq(JSON.parse(P.exportText(themed, 'latin1400.v1', eastern)).set.theme, 'dark', 
   ok(/Add to Home Screen/.test(P.homeTip(false)), 'the web tip names Add to Home Screen');
   const app = require('fs').readFileSync(require('path').join(__dirname, '..', 'app.js'), 'utf8');
   ok(/Progress\.homeTip\(window\.Capacitor\)/.test(app) && /Progress\.askPersist\(navigator\)/.test(app) && /importObj\(t, KEY, true\)/.test(app), 'the app wires the tip, persist, and legacy import');
+  // Android packaging: tools/build_www.js must copy every file the service worker precaches or index.html loads
+  {
+    const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+    const items = [...fs.readFileSync(path.join(root, 'tools/build_www.js'), 'utf8').match(/items = \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]);
+    const assets = [...fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/ASSETS = \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(m => m[1]).filter(f => f !== './');
+    const refs = [...fs.readFileSync(path.join(root, 'index.html'), 'utf8').matchAll(/(?:src|href)="([^"#:]+)"/g)].map(m => m[1]);
+    const missing = [...new Set(assets.concat(refs))].filter(f => !items.some(i => f === i || f.startsWith(i + '/')));
+    ok(missing.length === 0, 'build_www packages every precached or loaded file (missing: ' + missing.join(', ') + ')');
+  }
   console.log(pass + ' passed, ' + fail + ' failed');
   process.exit(fail ? 1 : 0);
 })();
