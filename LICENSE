@@ -1,4 +1,4 @@
-App code (index.html, app.js, morph.js, style.css, sw.js, tools/): MIT License
+App code (all HTML, JavaScript, CSS, the service worker, tools/, and android/; not data/ word lists or fonts/): MIT License
 
 Copyright (c) 2026 Eric Ianni
 
@@ -8,4 +8,4 @@ The above copyright notice and this permission notice shall be included in all c
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Word data (data/words.json): derived from "Diederich's Basic Vocabulary — the 'Lodge' Edition" by Carolus Raeticus (https://hiberna-cr.wikidot.com/), licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Changes: circumflexes converted to macrons, part of speech and frequency rank added. Redistributed under CC BY-SA 3.0.
+Word data (data/words.json): derived from "Diederich's Basic Vocabulary — the 'Lodge' Edition" by Carolus Raeticus (https://hiberna-cr.wikidot.com/), licensed CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Changes: circumflexes converted to macrons, a few typos and US spellings corrected, part of speech and frequency rank added. Redistributed under CC BY-SA 3.0.

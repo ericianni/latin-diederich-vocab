@@ -204,10 +204,15 @@ const lab = { ind: 'indicative', sub: 'subjunctive', imp: 'imperative', inf: 'in
       bad += issues.length; await pg.close();
     }
   }
-  // Settings toggle for And…?: on by default, saved when switched
+  // Drills "How to answer" card: And…? on by default, And…? across parts of speech off by default, both saved when switched
   {
     const pg = await br.newPage(); await pg.goto(URL + 'manifest.webmanifest'); await pg.evaluate(() => localStorage.clear());
-    await pg.goto(URL + '#about'); await pg.waitForSelector('#sand');
+    await pg.goto(URL + '#drills'); await pg.waitForSelector('#sand');
+    const pos0 = await pg.$eval('#andpos', b => b.getAttribute('aria-checked'));
+    await pg.evaluate(() => document.querySelector('#andpos').click());
+    const posSaved = await pg.evaluate(() => JSON.parse(localStorage.getItem('latin1400.v1')).set.andPos);
+    const posOk = pos0 === 'false' && posSaved === true; if (!posOk) bad++;
+    console.log(`[settings] And…? across parts of speech: default ${pos0 === 'false' ? 'off' : 'on'}, saved on = ${posSaved === true} ${posOk ? 'OK' : 'ISSUE'}`);
     const on0 = await pg.$eval('#sand .on', b => b.dataset.m);
     await pg.evaluate(() => document.querySelector('#sand button[data-m="0"]').click());
     const saved = await pg.evaluate(() => JSON.parse(localStorage.getItem('latin1400.v1')).set.andMore);
@@ -301,7 +306,7 @@ const lab = { ind: 'indicative', sub: 'subjunctive', imp: 'imperative', inf: 'in
   {
     const JT = async (inOverlay) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms)), frames = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  const root = inOverlay ? document.querySelector('#overlay .ovbody') : document.querySelector('.card.sheet');
+  const root = inOverlay ? document.querySelector('#overlay .ovbody') : document.querySelector('.sheetcard .sheet');
   const bar = root && root.querySelector('.jump'); if (!bar) return 'BAD no chip bar';
   const sc = inOverlay ? root : null, bad = [], cs = getComputedStyle(bar), links = [...bar.querySelectorAll('a')];
   const top0 = () => sc ? sc.getBoundingClientRect().top : 0;
