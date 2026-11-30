@@ -128,6 +128,7 @@ const fs = require('fs'), path = require('path'), root = path.join(__dirname, '.
 const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
 const page = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 ok(/id="stheme"/.test(app) && /Appearance/.test(app) && /S\.set\.theme = b\.dataset\.t/.test(app) && /theme: 'auto'/.test(app), 'Appearance is saved with the other settings');
+ok(/\[\['auto', 'Auto'\], \['light', 'Light'\], \['dark', 'Dark'\]\]/.test(app), 'Appearance buttons are Auto, Light, Dark, as in Italiano 1500');
 ok(/dataset\.theme = theme/.test(page) && /dark-bronze/.test(page) && /dark-candle/.test(page), 'the stored look is applied before the first paint');
 ok(/color-scheme:dark/.test(fs.readFileSync(path.join(root, 'style.css'), 'utf8')) && /color:var\(--accent-ink\)/.test(fs.readFileSync(path.join(root, 'style.css'), 'utf8')), 'dark mode sets color-scheme and dark ink on filled answers');
 
