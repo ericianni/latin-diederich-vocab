@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const KEY = 'latin1400.v1';
+  const VERSION = '1.0';
   const $ = s => document.querySelector(s);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const today = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
@@ -1371,7 +1372,7 @@
       <p class="small">Word list: Paul B. Diederich, <i>The Frequency of Latin Words and Their Endings</i> (1939), in the Lodge edition compiled by Carolus Raeticus (<a href="https://hiberna-cr.wikidot.com/" rel="noopener">Hiberna Caroli Raetici</a>), with glosses from Gonzalez Lodge (1922) and J. T. White (1904). That edition is licensed <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY‑SA 3.0</a>; this app’s word data is shared under the same license.</p>
       ${pack === 'church' ? '<p class="small">Church Latin: the Ordinary of the Mass follows the public-domain 1920 <i>Missale Romanum</i>; biblical lines follow the Clementine Vulgate. The prayers use the traditional public-domain wording, as in the appendix to the <i>Compendium of the Catechism</i> (2005). Readings: Augustine, <i>Confessiones</i> (Migne, 1841); Thomas Aquinas, <i>Summa theologiae</i> (Leonine edition, 1888). The English under each line is a new literal translation for this app. Usage was checked against Nunn (1922), Beeson (1925), and Harden (1921).</p>' : ''}
       <p class="small">Free to use and share.</p>
-      <p class="small muted">Made by Eric Ianni. Source: <a href="https://github.com/ericianni/latin-diederich-vocab" rel="noopener">github.com/ericianni/latin-diederich-vocab</a>. Version 3.3.0</p></div>
+      <p class="small muted">Made by Eric Ianni. Source: <a href="https://github.com/ericianni/latin-diederich-vocab" rel="noopener">github.com/ericianni/latin-diederich-vocab</a>. Version ${VERSION}.</p></div>
       <div class="card"><h2 style="margin-top:0">Your privacy</h2>
       <p class="small">Latin 1400 has no accounts, ads, or tracking. Your progress is saved only on this device. It leaves the device only if you export or share a copy. The optional feedback form below is run by Google Forms.</p>
       <p class="small"><a href="privacy.html">Privacy policy</a></p>

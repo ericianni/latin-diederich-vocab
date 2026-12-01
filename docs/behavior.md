@@ -110,7 +110,7 @@ How it works is the same short text for every pack. The labels Cards, Learn, Dri
 
 With the Church pack on, one more line is added, and the label is bold: Church Latin adds words and lessons from the Mass, prayers, and readings.
 
-Credits always name Paul B. Diederich, *The Frequency of Latin Words and Their Endings* (1939), the Lodge edition compiled by Carolus Raeticus (Hiberna Caroli Raetici), glosses from Gonzalez Lodge (1922) and J. T. White (1904), the CC BY-SA 3.0 license, Eric Ianni, the GitHub source, and version 3.3.0.
+Credits always name Paul B. Diederich, *The Frequency of Latin Words and Their Endings* (1939), the Lodge edition compiled by Carolus Raeticus (Hiberna Caroli Raetici), glosses from Gonzalez Lodge (1922) and J. T. White (1904), the CC BY-SA 3.0 license, Eric Ianni, the GitHub source, and “Version 1.0.” Later releases show 1.1, 1.2, and so on.
 
 The Church pack adds its own credit: the Ordinary of the Mass from the public-domain 1920 *Missale Romanum*, biblical lines from the Clementine Vulgate, the prayers in the traditional wording of the *Compendium of the Catechism* appendix (2005), Augustine’s *Confessiones* (Migne, 1841), Aquinas’s *Summa theologiae* (Leonine edition, 1888), a new literal English translation, and usage checked against Nunn (1922), Beeson (1925), and Harden (1921). That paragraph is not shown for the Classical pack. The older tier blurbs, the Muccigrosso note, and the DWF.csv line are not in Credits.
 
@@ -126,7 +126,7 @@ The app is a progressive web app. After it has been opened once, a service worke
 
 ## Android
 
-A Capacitor wrapper is prepared for package `io.github.ericianni.latin1400`, The latest sideload APK is version name 3.3-android-5, version code 5, released as v3-android-5 from cache v61. The Play Store / next build is version name 3.3-android-6, version code 6 (each later build needs a higher code). The debug signing key stays on the persistent computer. A cloud build does not sign the app or publish a GitHub release. The copy bundled for Android can lag the website until it is rebuilt.
+A Capacitor wrapper is prepared for package `io.github.ericianni.latin1400`. The already-released sideload APK is version name 3.3-android-5, version code 5, released as v3-android-5 from cache v61. The Play Store bundle is version name 1.0, version code 6. About shows Version 1.0, the same number as the Android version name; later releases use 1.1, 1.2, and so on. The Play version code must rise with each Play upload. The service worker cache name (currently latin1400-v62) is internal and is not shown to users. The debug signing key stays on the persistent computer. A cloud build does not sign the app or publish a GitHub release. The copy bundled for Android can lag the website until it is rebuilt.
 
 ## Known gaps
 
@@ -152,7 +152,6 @@ Latin 1400 and Italiano 1500 share the same UI, layout, counters, and settings. 
 - **Church Latin, instead of Dante: Inferno.** One added pack at a time, on top of the core list. While Church Latin is on: optional memorial colors, the pronunciation guide, the US Roman calendar (Ascension and Corpus Christi on Sunday, the practice of most US provinces, including Arlington), the liturgical frame color, the parchment page, the Church tab icons, and the same Chi-Rho in the header and on About. Italian’s added pack is Dante: Inferno, with its descent theme. Latin’s Word packs card lists only the packs that exist. Italian’s also says that Rome & travel is planned.
 - **Audio.** Italian has speaker buttons on the web. Latin has none yet; its voice is still being chosen.
 - **Flashcard time estimate.** “Today’s flashcards · about N min” uses 8 seconds per review and 15 per new word. Italian uses 12 seconds per card, so the same 10 new words read “about 3 min” here and “about 2 min” in Italian.
-- **Version line.** Credits end with the app version, “Version 3.3.0.” Italian shows its release number (for example “Version v29”).
 - **Sentences (beta).** About links to a separate Sentences page. Sentences mixed into Drills are a different path. Italian has sentences in drills only.
 - **Word-list order.** Besides frequency and A–Z, Classical can follow Diederich’s topics, and the Church pack can follow topic and lesson (Mass, prayers, readings). Italian sorts a Dante pack by canto.
 

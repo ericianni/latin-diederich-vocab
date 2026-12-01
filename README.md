@@ -46,7 +46,7 @@ The same app is wrapped as a native Android app (`io.github.ericianni.latin1400`
 
 Download the APK from [Releases](https://github.com/ericianni/latin-diederich-vocab/releases) and install it (allow "install unknown apps"). Progress is stored on the phone, separately from the browser version.
 
-Signing uses the existing debug key on the persistent computer (`~/.android/debug.keystore`). Do not generate a replacement key. The latest sideload release is versionCode 5, versionName 3.3-android-5 (v3-android-5). The Play Store / next build is versionCode 6, versionName 3.3-android-6.
+Signing uses the existing debug key on the persistent computer (`~/.android/debug.keystore`). Do not generate a replacement key. The already-released sideload APK is versionCode 5, versionName 3.3-android-5 (v3-android-5). The Play Store bundle is versionCode 6, versionName 1.0. About shows Version 1.0; later releases use 1.1, 1.2, and so on. The Play versionCode must rise with each Play upload. The service worker cache name (currently latin1400-v62) is internal.
 
 Build it yourself (Node, JDK 21, Android SDK with platform 36):
 
