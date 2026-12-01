@@ -1,4 +1,4 @@
-package io.github.ericianni.latin1400;
+package com.ianni.latin1400;
 
 import com.getcapacitor.BridgeActivity;
 
