@@ -126,7 +126,7 @@ The app is a progressive web app. After it has been opened once, a service worke
 
 ## Android
 
-A Capacitor wrapper is prepared for package `io.github.ericianni.latin1400`, version name 3.3-android-5, version code 5 (version code 4 is the released APK; each new APK needs a higher code). The debug signing key stays on the persistent computer. A cloud build does not sign the app or publish a GitHub release. The copy bundled for Android can lag the website until it is rebuilt.
+A Capacitor wrapper is prepared for package `io.github.ericianni.latin1400`, version name 3.3-android-5, version code 5, released as v3-android-5 from cache v61 (each new APK needs a higher code). The debug signing key stays on the persistent computer. A cloud build does not sign the app or publish a GitHub release. The copy bundled for Android can lag the website until it is rebuilt.
 
 ## Known gaps
 
